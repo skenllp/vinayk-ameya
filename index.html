@@ -172,8 +172,8 @@
       position: absolute;
       left: 0;
       right: 0;
-      top: 12.5%;
-      padding: 0 6%;
+      top: 11%;
+      padding: 0 17%;
       text-align: center;
       color: var(--rose-deep);
       pointer-events: none;
@@ -185,15 +185,16 @@
       font-family: 'Poppins', sans-serif;
       font-weight: 500;
       font-size: calc(var(--iw) * 0.026);
-      letter-spacing: 0.3em;
-      padding-left: 0.3em;
+      line-height: 1.7;
+      letter-spacing: 0.26em;
+      padding-left: 0.26em;
       text-transform: uppercase;
     }
 
     .io-names {
       font-family: 'Alex Brush', cursive;
       font-weight: 400;
-      font-size: calc(var(--iw) * 0.17);
+      font-size: calc(var(--iw) * 0.15);
       line-height: 1.04;
       margin-top: calc(var(--iw) * 0.02);
       white-space: nowrap;
@@ -221,9 +222,10 @@
     .io-date {
       font-family: 'Poppins', sans-serif;
       font-weight: 500;
-      font-size: calc(var(--iw) * 0.034);
-      letter-spacing: 0.3em;
-      padding-left: 0.3em;
+      font-size: calc(var(--iw) * 0.03);
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      white-space: nowrap;
       text-transform: uppercase;
     }
 
@@ -2420,6 +2422,166 @@
       }
     }
 
+    /* ===== location: clear, labelled, mobile-first ===== */
+    .location-card {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 34px 30px;
+    }
+
+    .location-card .venue-row {
+      padding: 0 0 4px;
+      border: 0;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .location-card .v-label {
+      font-size: 11px;
+    }
+
+    .location-card .v-name {
+      font-size: clamp(28px, 7vw, 38px);
+      line-height: 1.15;
+      margin: 8px 0 8px;
+    }
+
+    .location-card .v-addr {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .location-card .v-when {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.8;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--champagne-2);
+    }
+
+    .map-frame {
+      position: relative;
+      border-radius: 18px;
+      padding: 4px;
+      background: linear-gradient(145deg, #F3E2B8, var(--champagne) 50%, #DDB0A8);
+      box-shadow: 0 14px 34px rgba(122, 69, 80, .18);
+    }
+
+    .map-frame .map-embed {
+      display: block;
+      width: 100%;
+      height: clamp(240px, 52vw, 340px);
+      margin: 0;
+      border-radius: 14px;
+      background: #efe7dc;
+    }
+
+    .loc-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .loc-actions .btn {
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 10px;
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    .loc-qr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding-top: 6px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      text-align: left;
+    }
+
+    .location-card .venue-qr {
+      width: 84px;
+      height: 84px;
+      padding: 4px;
+      background: #FFF9F2;
+      border-radius: 10px;
+    }
+
+    @media (min-width: 700px) {
+      .loc-actions {
+        grid-template-columns: repeat(4, auto);
+        justify-content: center;
+      }
+
+      .loc-actions .btn {
+        padding: 12px 20px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #location {
+        padding: 80px 5vw;
+      }
+
+      #location .eyebrow {
+        letter-spacing: 3px;
+        font-size: 11px;
+        max-width: 300px;
+        margin-inline: auto;
+        line-height: 1.9;
+      }
+
+      .location-card {
+        padding: 26px 16px 22px;
+        gap: 16px;
+      }
+    }
+
+    .monogram .mbr {
+      display: none;
+    }
+
+    /* small phones: keep every line of text inside its clear area and the music button out of the way */
+    @media (max-width: 640px) {
+      #player {
+        width: 44px;
+        height: 44px;
+        left: 14px;
+        bottom: 14px;
+        bottom: max(14px, env(safe-area-inset-bottom));
+        opacity: .92;
+      }
+
+      #player svg {
+        width: 17px;
+        height: 17px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .monogram {
+        font-size: 10px;
+        letter-spacing: 0.22em;
+        padding-left: 0.22em;
+        line-height: 1.7;
+      }
+
+      .monogram .mbr {
+        display: inline;
+      }
+
+      .hero-sub {
+        letter-spacing: 0.3em;
+        padding-left: 0.3em;
+      }
+    }
+
     /* if the animation libraries (CDN) fail to load, everything stays visible and usable */
     html.no-gsap #site {
       opacity: 1;
@@ -2527,7 +2689,7 @@
         preload="auto" disablepictureinpicture aria-label="Vinayk and Ameya on a flower-draped swing by the Kerala backwaters"></video>
       <div class="intro-scrim" aria-hidden="true"></div>
       <div class="intro-copy-overlay">
-        <div class="io-kicker">Together with our families</div>
+        <div class="io-kicker">Together with<br>our families</div>
         <div class="io-names" role="heading" aria-level="1" aria-label="Vinayk and Ameya"><span class="io-line">Vinayk</span><span class="io-line"><span class="io-amp">&amp;</span>Ameya</span></div>
         <div class="io-rule" aria-hidden="true"></div>
         <div class="io-date">04 January 2027</div>
@@ -2557,7 +2719,7 @@
       </div>
       <div class="veil hero-veil"></div>
       <div class="bg-content hero-content">
-        <div class="monogram">Together with our families</div>
+        <div class="monogram">Together with<br class="mbr"> our families</div>
         <h1 class="hero-names script" id="hero-names"><span class="name-part">Vinayk</span><span
             class="amp serif">and</span><span class="name-part">Ameya</span></h1>
         <p class="hero-sub">04 January 2027</p>
@@ -2701,7 +2863,7 @@
       </div>
     </section>
 
-    <!-- GALLERY -->
+    <!-- GALLERY (hidden for now: remove this comment wrapper to bring it back)
     <section id="gallery" class="section" style="min-height:auto;padding-bottom:110px;">
       <div class="gallery-rays" aria-hidden="true"></div>
       <div class="bg-content" style="position:relative;z-index:2;width:100%;">
@@ -2731,13 +2893,12 @@
               </div>
             </figure>
 
-            <!-- TO ADD MORE PHOTOS LATER: copy the <figure> above, point src at a new file in /gallery,
-                 and change data-enter to "left", "right" or "up". With two or more photos the wall
-                 switches from this single showcase to the original multi-column layout automatically. -->
+            TO ADD MORE PHOTOS LATER: copy the figure above, point src at a new file in /gallery, then un-comment this section.
           </div>
         </div>
       </div>
     </section>
+    END GALLERY -->
 
     <!-- LIGHTBOX -->
     <div id="lightbox">
@@ -2778,28 +2939,31 @@
         <div class="eyebrow">We Can't Wait To Celebrate With You</div>
         <h2 style="font-size:clamp(30px,4.5vw,46px);color:var(--heading);">Location</h2>
         <div class="location-card">
-
           <div class="venue-row">
             <div class="venue-info">
               <div class="v-label">Wedding Venue</div>
               <div class="v-name serif">Shangri-La Auditorium</div>
               <div class="v-addr">Muthalam P.O., Thazhekode<br>Manassery, Kozhikode</div>
-            </div>
-            <div class="venue-actions">
-              <a class="icon-btn" title="Open Google Maps" aria-label="Open Google Maps" target="_blank" rel="noopener"
-                href="https://www.google.com/maps/search/?api=1&amp;query=Shangri-La+Auditorium%2C+Muthalam+P.O.%2C+Thazhekode%2C+Manassery%2C+Kozhikode%2C+Kerala">📍</a>
-              <a class="icon-btn" title="Navigate" aria-label="Navigate" target="_blank" rel="noopener"
-                href="https://www.google.com/maps/dir/?api=1&amp;destination=Shangri-La+Auditorium%2C+Muthalam+P.O.%2C+Thazhekode%2C+Manassery%2C+Kozhikode%2C+Kerala">🧭</a>
-              <button class="icon-btn" title="Copy Address" aria-label="Copy Address" onclick="copyAddress(VENUE_ADDRESS)">⧉</button>
-              <button class="icon-btn" title="Share Location" aria-label="Share Location"
-                onclick="shareLocation('Shangri-La Auditorium, Manassery, Kozhikode', VENUE_MAP_URL)">↗</button>
-              <img class="venue-qr" width="64" height="64" alt="QR code for the wedding venue location"
-                src="data:image/svg+xml;base64,PHN2ZyBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDUxIDUxIiBjbGFzcz0ic2Vnbm8iPjxwYXRoIGZpbGw9IiNmZmY5ZjIiIGQ9Ik0wIDBoNTF2NTFoLTUxeiIvPjxwYXRoIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzU1NjM0ZiIgZD0iTTEgMS41aDdtMSAwaDJtMiAwaDFtMyAwaDRtMiAwaDJtMyAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtNSAwaDFtMSAwaDdtLTQ5IDFoMW01IDBoMW0xIDBoMW0yIDBoMm0yIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoNW0xIDBoM201IDBoM20xIDBoMW01IDBoMW0tNDkgMWgxbTEgMGgzbTEgMGgxbTEgMGgybTEgMGgybTEgMGgxbTEgMGgybTEgMGgybTEgMGgxbTEgMGgxbTEgMGgybTEgMGgxbTEgMGgybTEgMGgxbTIgMGgxbTEgMGgybTEgMGgxbTEgMGgzbTEgMGgxbS00OSAxaDFtMSAwaDNtMSAwaDFtMyAwaDVtMSAwaDFtMyAwaDRtMSAwaDFtMiAwaDZtMSAwaDNtMSAwaDFtMiAwaDFtMSAwaDNtMSAwaDFtLTQ5IDFoMW0xIDBoM20xIDBoMW0xIDBoM20zIDBoM20yIDBoMW0xIDBoNm0xIDBoNG0zIDBoM200IDBoMW0xIDBoM20xIDBoMW0tNDkgMWgxbTUgMGgxbTIgMGgybTEgMGgxbTMgMGgzbTEgMGgxbTEgMGgxbTMgMGgxbTEgMGgybTIgMGgxbTMgMGgzbTMgMGgxbTUgMGgxbS00OSAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTQwIDFoMW0xIDBoMW01IDBoMm0yIDBoMm0zIDBoM20xIDBoM20yIDBoMW0zIDBoMW0tNDAgMWgxbTIgMGg2bTEgMGgxbTIgMGg4bTEgMGg1bTEgMGgzbTIgMGgxbTEgMGgybTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgzbS00OSAxaDFtMyAwaDJtMiAwaDNtMyAwaDNtMyAwaDFtMSAwaDFtMiAwaDNtMSAwaDNtMSAwaDNtMSAwaDZtNCAwaDFtLTQ4IDFoM20xIDBoMW0xIDBoMW0yIDBoMW0zIDBoM20yIDBoM200IDBoMW0yIDBoMW00IDBoMm0xIDBoM20xIDBoMm0zIDBoMW0xIDBoMm0tNDggMWgxbTEgMGgxbTUgMGgxbTEgMGgxbTEgMGgybTIgMGgxbTIgMGg0bTggMGgxbTIgMGgxbTEgMGgzbTEgMGgxbTIgMGgzbTEgMGgxbS00NyAxaDFtMiAwaDZtNiAwaDJtMSAwaDFtMyAwaDJtMSAwaDJtMyAwaDNtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTQ4IDFoMW0zIDBoMm0xIDBoMW0yIDBoM20xIDBoM20xIDBoM201IDBoNW0yIDBoMW0xIDBoMW0xIDBoMm0zIDBoMW0xIDBoMW0yIDBoMW0tNDggMWg1bTEgMGgzbTQgMGgybTMgMGgxbTMgMGgybTEgMGg0bTMgMGgybTEgMGgxbTEgMGgybTUgMGgxbTIgMGgybS00NyAxaDFtMiAwaDFtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDJtMiAwaDFtMSAwaDFtMSAwaDFtNCAwaDJtMSAwaDFtNiAwaDNtMSAwaDNtMiAwaDFtMSAwaDFtLTQ4IDFoMW0yIDBoNG0xIDBoMW0yIDBoMW0yIDBoM20xIDBoMW0zIDBoM20xIDBoMW0xIDBoNG0xIDBoM20xIDBoMW0xIDBoMW0xIDBoNm0tNDcgMWgybTEgMGgybTEgMGg0bTEgMGgybTEgMGgxbTEgMGgzbTIgMGgxbTEgMGgybTEgMGg0bTIgMGgybTIgMGgxbTIgMGgxbTEgMGgybTEgMGg0bS00OSAxaDJtMSAwaDFtMiAwaDFtNCAwaDNtMSAwaDJtMiAwaDFtNSAwaDZtMiAwaDFtMSAwaDNtMiAwaDJtMSAwaDRtMSAwaDFtLTQ2IDFoM20xIDBoMW0xIDBoMW02IDBoNm0xIDBoMW0xIDBoMm0yIDBoMW0xIDBoMW0xIDBoNG0xIDBoMW0xIDBoMW00IDBoMW0tNDUgMWgxbTMgMGgzbTIgMGgybTUgMGgxbTIgMGgybTEgMGgybTMgMGgybTMgMGg0bTEgMGgxbTIgMGgxbTEgMGgxbTQgMGgxbS00NyAxaDJtMSAwaDFtMiAwaDFtMSAwaDFtMiAwaDJtMiAwaDFtMSAwaDJtMSAwaDNtMSAwaDFtMiAwaDdtMiAwaDZtMSAwaDFtLTQ1IDFoMW0xIDBoN200IDBoMW0zIDBoM20xIDBoNm0xIDBoMW0xIDBoNW00IDBoNW0zIDBoMW0tNDkgMWgxbTMgMGgxbTMgMGgxbTEgMGgxbTcgMGgzbTEgMGgxbTMgMGgxbTMgMGgxbTEgMGgxbTIgMGgxbTMgMGgybTMgMGgxbTEgMGgzbS00OCAxaDJtMSAwaDFtMSAwaDFtMSAwaDFtMyAwaDRtMiAwaDJtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMSAwaDFtMSAwaDFtMyAwaDFtLTQ4IDFoMW0xIDBoMm0zIDBoMm0yIDBoMm0xIDBoMm0xIDBoMW0xIDBoM20zIDBoMW0yIDBoMm0xIDBoMW01IDBoMW0xIDBoMW0zIDBoMW0tNDUgMWgybTIgMGg1bTIgMGgxbTggMGg3bTEgMGgxbTIgMGgxbTEgMGgxbTEgMGgxbTEgMGg4bTEgMGgzbS00OSAxaDJtMSAwaDFtMSAwaDFtMiAwaDJtMSAwaDFtMiAwaDJtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDRtMSAwaDJtMyAwaDFtMiAwaDNtMSAwaDJtMSAwaDNtMSAwaDFtLTQ4IDFoMW00IDBoMW0zIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0zIDBoMW0xIDBoMW0yIDBoNG0zIDBoNm0xIDBoMW0xIDBoNG0tNDkgMWgxbTIgMGgzbTEgMGg0bTEgMGgxbTMgMGgybTEgMGgybTIgMGg0bTEgMGgxbTEgMGg1bTQgMGg1bTMgMGgxbS00OCAxaDFtNSAwaDNtNCAwaDNtMSAwaDFtMSAwaDFtNCAwaDFtMSAwaDRtMSAwaDJtNyAwaDFtMSAwaDFtNSAwaDFtLTQ5IDFoMW0xIDBoM20yIDBoMW0yIDBoMm0yIDBoMW0xIDBoMW00IDBoMm0xIDBoMm0zIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW00IDBoMW0yIDBoMW0tNDkgMWg0bTIgMGgybTEgMGgybTEgMGgxbTMgMGgybTIgMGgxbTQgMGgybTcgMGgzbTIgMGgzbTEgMGg0bS00NiAxaDFtMSAwaDFtMSAwaDFtMiAwaDJtNCAwaDFtMSAwaDExbTIgMGgxbTEgMGg0bTMgMGgybTEgMGgxbTEgMGg1bS00NyAxaDFtMSAwaDFtMiAwaDFtMSAwaDJtMSAwaDFtMiAwaDJtMyAwaDRtMSAwaDNtMSAwaDNtMSAwaDFtMSAwaDNtMyAwaDZtMSAwaDJtLTQ5IDFoMW0yIDBoMW0xIDBoMW0yIDBoNG0yIDBoNG0xIDBoMW0xIDBoN200IDBoNG0xIDBoM20xIDBoMW0zIDBoMm0xIDBoMW0tNDYgMWgxbTIgMGgxbTEgMGgzbTEgMGgybTIgMGgxbTIgMGg1bTMgMGgybTEgMGgxbTEgMGgxbTEgMGg0bTEgMGgybTEgMGgxbTUgMGgxbS00NiAxaDFtNiAwaDFtMiAwaDJtMSAwaDFtMyAwaDFtMiAwaDJtMSAwaDJtMSAwaDRtMiAwaDFtMiAwaDJtMSAwaDJtMSAwaDFtMiAwaDFtLTQ3IDFoMW0zIDBoMm0xIDBoMW0yIDBoNm0xIDBoMW0xIDBoMW0xIDBoM20zIDBoMW0yIDBoM20yIDBoNG0xIDBoNG0xIDBoM20tNDggMWgzbTYgMGg2bTEgMGgybTMgMGgzbTIgMGgxbTEgMGgybTIgMGgxbTUgMGgxbTEgMGgxbTEgMGgybTEgMGgzbS00OSAxaDNtMyAwaDNtMiAwaDFtMSAwaDFtMiAwaDRtMSAwaDZtMiAwaDRtMyAwaDFtMSAwaDltMSAwaDFtLTQxIDFoMm0xIDBoMm0yIDBoNG0yIDBoMm0zIDBoM20xIDBoMW0yIDBoMm0xIDBoMm0xIDBoMm0zIDBoMm0tNDYgMWg3bTEgMGg2bTIgMGgxbTUgMGgxbTEgMGgxbTEgMGgybTEgMGgxbTMgMGg1bTIgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS00OSAxaDFtNSAwaDFtMSAwaDFtMSAwaDFtNiAwaDFtNCAwaDFtMyAwaDZtMiAwaDFtMiAwaDRtMyAwaDJtMSAwaDJtLTQ5IDFoMW0xIDBoM20xIDBoMW0xIDBoMW00IDBoNm0yIDBoNm0xIDBoM20yIDBoMW0xIDBoNG0xIDBoNm0yIDBoMW0tNDkgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgybTEgMGgxbTIgMGgxbTQgMGgxbTEgMGgybTEgMGgxbTIgMGgzbTEgMGgybTMgMGgybTQgMGgxbS00OSAxaDFtMSAwaDNtMSAwaDFtMyAwaDJtMSAwaDFtMSAwaDJtMSAwaDRtMiAwaDFtMiAwaDFtMSAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtMiAwaDRtMSAwaDJtLTQ4IDFoMW01IDBoMW0yIDBoMm0yIDBoMm0yIDBoMW0zIDBoMW0yIDBoN20xIDBoMW0xIDBoMW0yIDBoMW0xIDBoNG0yIDBoNG0tNDkgMWg3bTEgMGgxbTIgMGgxbTQgMGg0bTIgMGgxbTEgMGg1bTEgMGgxbTEgMGgybTEgMGgybTEgMGgybTEgMGgxbTEgMGgzbTIgMGgxIi8+PC9zdmc+">
+              <div class="v-when">Monday, 4 January 2027<br>Muhurtham 12:00 PM</div>
             </div>
           </div>
 
-          <iframe class="map-embed" title="Map showing Shangri-La Auditorium, Manassery, Kozhikode" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Shangri-La+Auditorium%2C+Muthalam+P.O.%2C+Thazhekode%2C+Manassery%2C+Kozhikode%2C+Kerala&amp;output=embed"></iframe>
+          <div class="map-frame">
+            <iframe class="map-embed" title="Map showing Shangri-La Auditorium, Manassery, Kozhikode" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Shangri-La+Auditorium%2C+Muthalam+P.O.%2C+Thazhekode%2C+Manassery%2C+Kozhikode%2C+Kerala&amp;output=embed"></iframe>
+          </div>
+
+          <div class="loc-actions">
+            <a class="btn solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Shangri-La+Auditorium%2C+Muthalam+P.O.%2C+Thazhekode%2C+Manassery%2C+Kozhikode%2C+Kerala"><span aria-hidden="true">📍</span> Google Maps</a>
+            <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shangri-La+Auditorium%2C+Muthalam+P.O.%2C+Thazhekode%2C+Manassery%2C+Kozhikode%2C+Kerala"><span aria-hidden="true">🧭</span> Navigate</a>
+            <button class="btn" onclick="copyAddress(VENUE_ADDRESS)"><span aria-hidden="true">⧉</span> Copy Address</button>
+            <button class="btn" onclick="shareLocation('Shangri-La Auditorium, Manassery, Kozhikode', VENUE_MAP_URL)"><span aria-hidden="true">↗</span> Share Location</button>
+          </div>
+
+          <div class="loc-qr">
+            <img class="venue-qr" width="84" height="84" alt="QR code for the wedding venue location" src="data:image/svg+xml;base64,PHN2ZyBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDUxIDUxIiBjbGFzcz0ic2Vnbm8iPjxwYXRoIGZpbGw9IiNmZmY5ZjIiIGQ9Ik0wIDBoNTF2NTFoLTUxeiIvPjxwYXRoIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzU1NjM0ZiIgZD0iTTEgMS41aDdtMSAwaDJtMiAwaDFtMyAwaDRtMiAwaDJtMyAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtNSAwaDFtMSAwaDdtLTQ5IDFoMW01IDBoMW0xIDBoMW0yIDBoMm0yIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoNW0xIDBoM201IDBoM20xIDBoMW01IDBoMW0tNDkgMWgxbTEgMGgzbTEgMGgxbTEgMGgybTEgMGgybTEgMGgxbTEgMGgybTEgMGgybTEgMGgxbTEgMGgxbTEgMGgybTEgMGgxbTEgMGgybTEgMGgxbTIgMGgxbTEgMGgybTEgMGgxbTEgMGgzbTEgMGgxbS00OSAxaDFtMSAwaDNtMSAwaDFtMyAwaDVtMSAwaDFtMyAwaDRtMSAwaDFtMiAwaDZtMSAwaDNtMSAwaDFtMiAwaDFtMSAwaDNtMSAwaDFtLTQ5IDFoMW0xIDBoM20xIDBoMW0xIDBoM20zIDBoM20yIDBoMW0xIDBoNm0xIDBoNG0zIDBoM200IDBoMW0xIDBoM20xIDBoMW0tNDkgMWgxbTUgMGgxbTIgMGgybTEgMGgxbTMgMGgzbTEgMGgxbTEgMGgxbTMgMGgxbTEgMGgybTIgMGgxbTMgMGgzbTMgMGgxbTUgMGgxbS00OSAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTQwIDFoMW0xIDBoMW01IDBoMm0yIDBoMm0zIDBoM20xIDBoM20yIDBoMW0zIDBoMW0tNDAgMWgxbTIgMGg2bTEgMGgxbTIgMGg4bTEgMGg1bTEgMGgzbTIgMGgxbTEgMGgybTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgzbS00OSAxaDFtMyAwaDJtMiAwaDNtMyAwaDNtMyAwaDFtMSAwaDFtMiAwaDNtMSAwaDNtMSAwaDNtMSAwaDZtNCAwaDFtLTQ4IDFoM20xIDBoMW0xIDBoMW0yIDBoMW0zIDBoM20yIDBoM200IDBoMW0yIDBoMW00IDBoMm0xIDBoM20xIDBoMm0zIDBoMW0xIDBoMm0tNDggMWgxbTEgMGgxbTUgMGgxbTEgMGgxbTEgMGgybTIgMGgxbTIgMGg0bTggMGgxbTIgMGgxbTEgMGgzbTEgMGgxbTIgMGgzbTEgMGgxbS00NyAxaDFtMiAwaDZtNiAwaDJtMSAwaDFtMyAwaDJtMSAwaDJtMyAwaDNtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTQ4IDFoMW0zIDBoMm0xIDBoMW0yIDBoM20xIDBoM20xIDBoM201IDBoNW0yIDBoMW0xIDBoMW0xIDBoMm0zIDBoMW0xIDBoMW0yIDBoMW0tNDggMWg1bTEgMGgzbTQgMGgybTMgMGgxbTMgMGgybTEgMGg0bTMgMGgybTEgMGgxbTEgMGgybTUgMGgxbTIgMGgybS00NyAxaDFtMiAwaDFtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDJtMiAwaDFtMSAwaDFtMSAwaDFtNCAwaDJtMSAwaDFtNiAwaDNtMSAwaDNtMiAwaDFtMSAwaDFtLTQ4IDFoMW0yIDBoNG0xIDBoMW0yIDBoMW0yIDBoM20xIDBoMW0zIDBoM20xIDBoMW0xIDBoNG0xIDBoM20xIDBoMW0xIDBoMW0xIDBoNm0tNDcgMWgybTEgMGgybTEgMGg0bTEgMGgybTEgMGgxbTEgMGgzbTIgMGgxbTEgMGgybTEgMGg0bTIgMGgybTIgMGgxbTIgMGgxbTEgMGgybTEgMGg0bS00OSAxaDJtMSAwaDFtMiAwaDFtNCAwaDNtMSAwaDJtMiAwaDFtNSAwaDZtMiAwaDFtMSAwaDNtMiAwaDJtMSAwaDRtMSAwaDFtLTQ2IDFoM20xIDBoMW0xIDBoMW02IDBoNm0xIDBoMW0xIDBoMm0yIDBoMW0xIDBoMW0xIDBoNG0xIDBoMW0xIDBoMW00IDBoMW0tNDUgMWgxbTMgMGgzbTIgMGgybTUgMGgxbTIgMGgybTEgMGgybTMgMGgybTMgMGg0bTEgMGgxbTIgMGgxbTEgMGgxbTQgMGgxbS00NyAxaDJtMSAwaDFtMiAwaDFtMSAwaDFtMiAwaDJtMiAwaDFtMSAwaDJtMSAwaDNtMSAwaDFtMiAwaDdtMiAwaDZtMSAwaDFtLTQ1IDFoMW0xIDBoN200IDBoMW0zIDBoM20xIDBoNm0xIDBoMW0xIDBoNW00IDBoNW0zIDBoMW0tNDkgMWgxbTMgMGgxbTMgMGgxbTEgMGgxbTcgMGgzbTEgMGgxbTMgMGgxbTMgMGgxbTEgMGgxbTIgMGgxbTMgMGgybTMgMGgxbTEgMGgzbS00OCAxaDJtMSAwaDFtMSAwaDFtMSAwaDFtMyAwaDRtMiAwaDJtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMSAwaDFtMSAwaDFtMyAwaDFtLTQ4IDFoMW0xIDBoMm0zIDBoMm0yIDBoMm0xIDBoMm0xIDBoMW0xIDBoM20zIDBoMW0yIDBoMm0xIDBoMW01IDBoMW0xIDBoMW0zIDBoMW0tNDUgMWgybTIgMGg1bTIgMGgxbTggMGg3bTEgMGgxbTIgMGgxbTEgMGgxbTEgMGgxbTEgMGg4bTEgMGgzbS00OSAxaDJtMSAwaDFtMSAwaDFtMiAwaDJtMSAwaDFtMiAwaDJtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDRtMSAwaDJtMyAwaDFtMiAwaDNtMSAwaDJtMSAwaDNtMSAwaDFtLTQ4IDFoMW00IDBoMW0zIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0zIDBoMW0xIDBoMW0yIDBoNG0zIDBoNm0xIDBoMW0xIDBoNG0tNDkgMWgxbTIgMGgzbTEgMGg0bTEgMGgxbTMgMGgybTEgMGgybTIgMGg0bTEgMGgxbTEgMGg1bTQgMGg1bTMgMGgxbS00OCAxaDFtNSAwaDNtNCAwaDNtMSAwaDFtMSAwaDFtNCAwaDFtMSAwaDRtMSAwaDJtNyAwaDFtMSAwaDFtNSAwaDFtLTQ5IDFoMW0xIDBoM20yIDBoMW0yIDBoMm0yIDBoMW0xIDBoMW00IDBoMm0xIDBoMm0zIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW00IDBoMW0yIDBoMW0tNDkgMWg0bTIgMGgybTEgMGgybTEgMGgxbTMgMGgybTIgMGgxbTQgMGgybTcgMGgzbTIgMGgzbTEgMGg0bS00NiAxaDFtMSAwaDFtMSAwaDFtMiAwaDJtNCAwaDFtMSAwaDExbTIgMGgxbTEgMGg0bTMgMGgybTEgMGgxbTEgMGg1bS00NyAxaDFtMSAwaDFtMiAwaDFtMSAwaDJtMSAwaDFtMiAwaDJtMyAwaDRtMSAwaDNtMSAwaDNtMSAwaDFtMSAwaDNtMyAwaDZtMSAwaDJtLTQ5IDFoMW0yIDBoMW0xIDBoMW0yIDBoNG0yIDBoNG0xIDBoMW0xIDBoN200IDBoNG0xIDBoM20xIDBoMW0zIDBoMm0xIDBoMW0tNDYgMWgxbTIgMGgxbTEgMGgzbTEgMGgybTIgMGgxbTIgMGg1bTMgMGgybTEgMGgxbTEgMGgxbTEgMGg0bTEgMGgybTEgMGgxbTUgMGgxbS00NiAxaDFtNiAwaDFtMiAwaDJtMSAwaDFtMyAwaDFtMiAwaDJtMSAwaDJtMSAwaDRtMiAwaDFtMiAwaDJtMSAwaDJtMSAwaDFtMiAwaDFtLTQ3IDFoMW0zIDBoMm0xIDBoMW0yIDBoNm0xIDBoMW0xIDBoMW0xIDBoM20zIDBoMW0yIDBoM20yIDBoNG0xIDBoNG0xIDBoM20tNDggMWgzbTYgMGg2bTEgMGgybTMgMGgzbTIgMGgxbTEgMGgybTIgMGgxbTUgMGgxbTEgMGgxbTEgMGgybTEgMGgzbS00OSAxaDNtMyAwaDNtMiAwaDFtMSAwaDFtMiAwaDRtMSAwaDZtMiAwaDRtMyAwaDFtMSAwaDltMSAwaDFtLTQxIDFoMm0xIDBoMm0yIDBoNG0yIDBoMm0zIDBoM20xIDBoMW0yIDBoMm0xIDBoMm0xIDBoMm0zIDBoMm0tNDYgMWg3bTEgMGg2bTIgMGgxbTUgMGgxbTEgMGgxbTEgMGgybTEgMGgxbTMgMGg1bTIgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS00OSAxaDFtNSAwaDFtMSAwaDFtMSAwaDFtNiAwaDFtNCAwaDFtMyAwaDZtMiAwaDFtMiAwaDRtMyAwaDJtMSAwaDJtLTQ5IDFoMW0xIDBoM20xIDBoMW0xIDBoMW00IDBoNm0yIDBoNm0xIDBoM20yIDBoMW0xIDBoNG0xIDBoNm0yIDBoMW0tNDkgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgybTEgMGgxbTIgMGgxbTQgMGgxbTEgMGgybTEgMGgxbTIgMGgzbTEgMGgybTMgMGgybTQgMGgxbS00OSAxaDFtMSAwaDNtMSAwaDFtMyAwaDJtMSAwaDFtMSAwaDJtMSAwaDRtMiAwaDFtMiAwaDFtMSAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtMiAwaDRtMSAwaDJtLTQ4IDFoMW01IDBoMW0yIDBoMm0yIDBoMm0yIDBoMW0zIDBoMW0yIDBoN20xIDBoMW0xIDBoMW0yIDBoMW0xIDBoNG0yIDBoNG0tNDkgMWg3bTEgMGgxbTIgMGgxbTQgMGg0bTIgMGgxbTEgMGg1bTEgMGgxbTEgMGgybTEgMGgybTEgMGgybTEgMGgxbTEgMGgzbTIgMGgxIi8+PC9zdmc+">
+            <span>Scan to open the venue<br>in Google Maps</span>
+          </div>
         </div>
       </div>
     </section>
@@ -3082,7 +3246,7 @@
         });
       });
 
-      gsap.from('.venue-row', {
+      gsap.from('.location-card > *', {
         opacity: 0, y: 30, duration: 0.9, stagger: 0.15, ease: 'power2.out',
         scrollTrigger: { trigger: '.location-card', start: 'top 82%' }
       });
